@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="canonical" href="{{ site.url }}/{{ '' if page == 'index.html' else page }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}/{{ '' if page == 'index.html' else page }}">
+<meta property="og:image" content="{{ site.url }}/assets/portrait.jpg">
+<meta name="twitter:card" content="summary">
+{% if site.twitter %}
+<meta name="twitter:creator" content="{{ site.twitter }}">
+{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+{% if site.google_analytics %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '{{ site.google_analytics }}');
+</script>
+{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if site.announcement %}
+<div class="strip label">
+  <div class="wrap strip-inner">
+    <span>{{ site.announcement }}</span>
+    <a href="mailto:{{ site.announcement_email or me.email }}">{{ site.announcement_email or me.email }}</a>
+  </div>
+</div>
+{% endif %}
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="/">{{ me.name }}</a>
+    <nav class="nav label" aria-label="Main">
+      <a href="/#research">Research</a>
+      <a href="/CV.html"{% if page == 'CV.html' %} aria-current="page"{% endif %}>CV</a>
+      <a href="#contact">Contact</a>
+      {% for profile in me.profiles if profile.network == 'GitHub' %}
+      <a class="nav-extra" href="{{ profile.url }}">GitHub</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap site-footer-inner">
+    <div class="contact">
+      <span class="label">Contact</span>
+      <a class="contact-email" href="mailto:{{ me.email }}">{{ me.email }}</a>
+    </div>
+    <div class="spec">
+      <div class="spec-cell">
+        <span class="label">Address</span>
+        <span>{% for line in me.address %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span>
+      </div>
+      <div class="spec-cell">
+        <span class="label">Elsewhere</span>
+        <span>{% for profile in me.profiles %}<a href="{{ profile.url }}">{{ profile.network }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</span>
+      </div>
+      <div class="spec-cell">
+        <span class="label">Documents</span>
+        <span><a href="/CV.html">Curriculum vitae</a><br><a href="/resources/cv.pdf">CV (PDF)</a></span>
+      </div>
+    </div>
+    <div class="colophon label">
+      <span>{{ me.name }}</span>
+      <span>Hosted on GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

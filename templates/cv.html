@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Curriculum vitae · {{ site.title }}{% endblock %}
+{% block main %}
+<div class="wrap">
+<section class="cv-head">
+  <div>
+    <p class="label muted">Curriculum vitae{% if cv_updated %} · Updated {{ cv_updated }}{% endif %}</p>
+    <h1 class="display display-small">{{ me.name }}</h1>
+  </div>
+  <a class="btn btn-solid" href="/resources/cv.pdf">Download CV (PDF)</a>
+</section>
+
+{% if cv.education %}
+<section class="cv-section">
+  <h2 class="label">Education</h2>
+  <div class="cv-body rows">
+    {% for school in cv.education %}
+    {% for degree in school.degrees %}
+    <div class="row">
+      <div class="row-main"><div class="entry">{{ school.institution }}</div><div class="muted">{{ degree.title }} · {{ school.location }}</div></div>
+      <span class="row-meta label">{{ degree.dates|endash }}</span>
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if cv.references %}
+<section class="cv-section">
+  <h2 class="label">References</h2>
+  <div class="cv-body referees">
+    {% for person in cv.references %}
+    <div><a class="entry" href="{{ person.url }}">{{ person.name }}</a><div class="muted">{{ person.position }}<br>{{ person.institution }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="cv-section">
+  <h2 class="label">Research</h2>
+  <div class="cv-body groups">
+    {% for section in sections %}
+    <div class="rows">
+      <h3 class="label muted">{{ section.title }}</h3>
+      {% for paper in section.papers %}
+      <div class="row">
+        <div class="row-main">{% if paper.link %}<a class="entry" href="{{ paper.link }}">{{ paper.title }}</a>{% else %}<div class="entry">{{ paper.title }}</div>{% endif %}<div class="muted">{{ paper.coauthors }}</div></div>
+        {% if paper.status %}
+        <span class="row-meta label">{{ paper.status }}</span>
+        {% elif paper.talks %}
+        <span class="row-meta label">Presented at {{ paper.talks[0].venue }}, {{ paper.talks[0].date }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if cv.awards %}
+<section class="cv-section">
+  <h2 class="label">Grants and awards</h2>
+  <div class="cv-body rows">
+    {% for award in cv.awards %}
+    <div class="row">
+      <div class="row-main"><div class="entry">{{ award.name }}</div>{% if award.corecipients %}<div class="muted">with {{ award.corecipients }}</div>{% endif %}</div>
+      <span class="row-meta label">{{ award.date|endash }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if cv.teaching %}
+<section class="cv-section">
+  <h2 class="label">Teaching experience</h2>
+  <div class="cv-body rows">
+    {% for post in cv.teaching %}
+    <div class="row">
+      <div class="row-main"><div class="entry">{{ post.institution }}</div><div class="muted courses">{% for course in post.courses %}{{ course.title|trim }}, {{ course.level }}. Convenor: {{ course.convenor }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div></div>
+      <span class="row-meta label">{{ post.dates|endash }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if cv.non_academic_appointments %}
+<section class="cv-section cv-section-last">
+  <h2 class="label">Non-academic appointments</h2>
+  <div class="cv-body rows">
+    {% for job in cv.non_academic_appointments %}
+    <div class="row">
+      <div class="row-main"><div class="entry">{{ job.employer|trim }}</div><div class="muted">{{ job.title|trim }}</div></div>
+      <span class="row-meta label">{{ job.dates|endash }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+</div>
+{% endblock %}

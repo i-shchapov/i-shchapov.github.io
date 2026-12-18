@@ -68,9 +68,13 @@ education:
 
 JMP: 
     - title: Monetary Tightening, Quantitative Easing, and Financial Stability
+      keywords:
+        - Balance sheet policy
+        - Financial stress
+        - Optimal monetary policy mix
       coauthors: Ivan Shchapov
       cv_url: https://ivanshchapov.com/resources/Shchapov2025.pdf
-      abstract: This paper analyses the effects of central bank balance sheet policies on financial and price stability in a framework with endogenous disruptions in financial intermediation. Central bank balance sheet expansions increase the frequency of financial stress episodes and their duration by inducing financial intermediaries to take on more risk in normal times and slowing their recapitalisation during a stress episode. Rapid monetary policy tightening induces financial stress which can be mitigated by central bank balance sheet expansions at significant cost to price stability. The optimal monetary policy mix balances welfare costs of inflation and financial stess, and efficiency costs of balance sheet expansions. Optimal policy leans towards prevention of financial stress via accommodative conventional policy and limited balance sheet interventions.
+      abstract: This paper analyses the effects of central bank balance sheet policies on financial and price stability in a framework with endogenous disruptions in financial intermediation. Central bank balance sheet expansions increase the frequency of financial stress episodes and their duration by inducing financial intermediaries to take on more risk in normal times and slowing their recapitalisation during a stress episode. Rapid monetary policy tightening induces financial stress which can be mitigated by central bank balance sheet expansions at significant cost to price stability. The optimal monetary policy mix balances welfare costs of inflation and financial stress, and efficiency costs of balance sheet expansions. Optimal policy leans towards prevention of financial stress via accommodative conventional policy and limited balance sheet interventions.
       urls:
         - text: SSRN
           href: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4927384
@@ -79,6 +83,10 @@ JMP:
 
 publications:
   - title: Productivity over the Life-Cycle and its Effects on the Interest Rate
+    keywords:
+      - Demographics
+      - Productivity gap
+      - OLG two-agent New Keynesian model
     coauthors: Momo Komatsu, David Murakami, and Ivan Shchapov 
     status: Accepted at Japanese Economic Review 
     journal: Japanese Economic Review
@@ -94,6 +102,10 @@ publications:
 
 working-papers: 
     - title: Restoring Existence and Uniqueness at the Effective Lower Bound with Simple Fiscal Policy
+      keywords:
+        - Effective lower bound
+        - Multiple equilibria
+        - Fiscal targeting rules
       coauthors: David Murakami, Ivan Shchapov, and Yifan Zhang
       status: Revision requested at Journal of Economic Dynamics and Control
       journal: Revision requested at Journal of Economic Dynamics and Control
@@ -105,6 +117,10 @@ working-papers:
         - text: Paper PDF
           href: resources/MurakamiShchapovZhang.pdf
     - title: CBDCs, Financial Inclusion, and Optimal Monetary Policy
+      keywords:
+        - Central bank digital currency
+        - Financial inclusion
+        - Ramsey optimal policy
       coauthors: David Murakami, Ivan Shchapov, Ganesh Viswanath-Natraj 
       status: Revision requested at Macroeconomic Dynamics
       journal: Revision requested at Macroeconomic Dynamics
@@ -116,6 +132,10 @@ working-papers:
         - text: Paper PDF
           href: resources/MSV22_main.pdf
     - title: Global Determinacy According to HANK
+      keywords:
+        - Effective lower bound
+        - Expectations feedback loop
+        - Simple fiscal rules
       coauthors: David Murakami, Ivan Shchapov, and Yifan Zhang
       abstract: The presence of an occasionally binding constraint from the effective lower bound (ELB) in New Keynesian models often leads to multiple or no equilibria. The problem stems from a strong feedback loop between expectations (of inflation and output) and current outcomes at the ELB. We show that simple fiscal policy rules can introduce additional stabilising forces that dampen this loop, thereby ensuring the existence and uniqueness of an equilibrium.
       urls: 
