@@ -1,0 +1,34 @@
+# Site-level settings. Papers, education, teaching etc. live in cv/cv.yml.
+
+title: Ivan Shchapov
+url: https://ivanshchapov.com
+description: "Ivan Shchapov, Ph.D. candidate at Institut Polytechnique de Paris working on monetary macroeconomics and financial frictions"
+twitter: "@ShchapovEcon"
+google_analytics: G-VL29ZRQXB3
+
+# Thin strip above the header. Leave empty to hide it.
+announcement: "On the academic job market · November 2025"
+# Address shown at the right of the strip. Empty uses the email in cv/cv.yml.
+announcement_email: i.shchapov@gmail.com
+
+# Home page hero
+eyebrow: "Ph.D. Candidate in Economics · CREST, Institut Polytechnique de Paris"
+bio: "I am a Ph.D. Candidate in Economics at Institut Polytechnique de Paris (CREST) and a Stipendiary Lecturer at École Polytechnique."
+location: Palaiseau, France
+portrait: resources/MainPhoto.jpeg
+
+# Ruled row under the hero. A "Contact" cell is added from cv/cv.yml.
+facts:
+  - label: Position
+    lines:
+      - Ph.D. Candidate in Economics
+      - Institut Polytechnique de Paris (CREST)
+  - label: Teaching
+    lines:
+      - Stipendiary Lecturer
+      - École Polytechnique
+  - label: Fields
+    lines:
+      - Monetary Macroeconomics
+      - Macro Finance
+      - Monetary-Fiscal interactions

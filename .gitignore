@@ -1,2 +1,4 @@
 /.quarto/
 _site
+# Built site (python build.py)
+dist/

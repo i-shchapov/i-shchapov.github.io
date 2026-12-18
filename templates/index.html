@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="label muted">{{ site.eyebrow }}</p>
+    <div class="hero-intro">
+      <h1 class="display">{{ me.name }}</h1>
+      <p class="lede">{{ site.bio }}</p>
+      <div class="actions">
+        {% if cv.JMP %}
+        <a class="btn btn-solid" href="#jmp">Job market paper</a>
+        {% endif %}
+        <a class="btn btn-line" href="/CV.html">Curriculum vitae</a>
+      </div>
+    </div>
+  </div>
+  <figure class="portrait">
+    <img src="/assets/portrait.jpg" alt="{{ me.name }}" width="1000" height="1250">
+    <figcaption class="label muted"><span>{{ me.name }}</span><span>{{ site.location }}</span></figcaption>
+  </figure>
+</section>
+
+<section class="wrap spec spec-top" aria-label="At a glance">
+  {% for fact in site.facts %}
+  <div class="spec-cell">
+    <span class="label muted">{{ fact.label }}</span>
+    <span>{% for line in fact.lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span>
+  </div>
+  {% endfor %}
+  <div class="spec-cell">
+    <span class="label muted">Contact</span>
+    <span><a href="mailto:{{ me.email }}">{{ me.email }}</a><br>{% for profile in me.profiles|reverse %}<a href="{{ profile.url }}">{{ profile.network }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>
+  </div>
+</section>
+
+<div class="wrap" id="research">
+{% for section in sections %}
+<section class="block"{% if section.key == 'jmp' %} id="jmp"{% endif %}>
+  <div class="block-head label">
+    <h2>{{ section.title }}</h2>
+    <span class="muted">{{ section.count }}</span>
+  </div>
+
+  {% if section.key == 'jmp' %}
+  {% for paper in section.papers %}
+  <article class="feature">
+    <div class="feature-main">
+      <span class="label">No. {{ paper.no }}</span>
+      <h3 class="feature-title">{{ paper.title }}</h3>
+      {% if paper.abstract %}
+      <p class="feature-abstract">{{ paper.abstract }}</p>
+      {% endif %}
+      <div class="chips label">
+        {% for link in paper.links %}
+        <a class="chip{% if loop.first %} chip-solid{% endif %}" href="{{ link.href }}">{{ link.text }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt class="label">{{ 'Authors' if ',' in paper.coauthors or ' and ' in paper.coauthors else 'Author' }}</dt><dd>{{ paper.coauthors }}</dd></div>
+      {% if paper.talks %}
+      <div><dt class="label">Presented</dt><dd>{% for talk in paper.talks %}{{ talk.venue }}<br>{{ talk.date }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+      {% endif %}
+      {% if paper.keywords %}
+      <div><dt class="label">Notes</dt><dd>{% for word in paper.keywords %}{{ word }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+      {% endif %}
+    </dl>
+  </article>
+  {% endfor %}
+
+  {% elif section.key == 'wip' %}
+  <div class="wip">
+    {% for paper in section.papers %}
+    <div class="wip-item">
+      <h3>{{ paper.title }}</h3>
+      <p>{{ paper.coauthors }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  {% for paper in section.papers %}
+  <article class="paper">
+    <div class="paper-no label"><span class="swatch" style="background: {{ paper.swatch }}" aria-hidden="true"></span>No. {{ paper.no }}</div>
+    <div class="paper-main">
+      <h3>{{ paper.title }}</h3>
+      <p class="muted">{{ paper.coauthors }}</p>
+      {% if paper.abstract %}
+      <details>
+        <summary class="label">Abstract</summary>
+        <p>{{ paper.abstract }}</p>
+      </details>
+      {% endif %}
+    </div>
+    <div class="paper-side">
+      {% if paper.status %}
+      <p class="label">{{ paper.status }}</p>
+      {% endif %}
+      {% if paper.keywords %}
+      <p class="notes">{{ paper.keywords|join(' · ') }}</p>
+      {% endif %}
+      {% if paper.links %}
+      <div class="chips label">
+        {% for link in paper.links %}
+        <a class="chip" href="{{ link.href }}">{{ link.text }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endfor %}
+</div>
+{% endblock %}
